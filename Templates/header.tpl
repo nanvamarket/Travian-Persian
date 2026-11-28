@@ -523,3 +523,18 @@ $tzTabs = array(
     place();
 })();
 </script>
+<script type="text/javascript">
+/* Phones: give the top artwork strip its real height so the whole picture shows. */
+(function () {
+    var h = document.getElementById('dynamic_header');
+    if (!h || !window.getComputedStyle) { return; }
+    var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(h).backgroundImage || '');
+    if (!m) { return; }
+    var img = new Image();
+    img.onload = function () {
+        if (!img.naturalWidth) { return; }
+        document.documentElement.style.setProperty('--kian-art-ratio', (img.naturalHeight / img.naturalWidth).toFixed(4));
+    };
+    img.src = m[1];
+})();
+</script>

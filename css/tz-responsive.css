@@ -929,3 +929,95 @@ html.tz-landing div#footer div#mfoot {
 	html.tz-game #side_navi a[href^="plus.php"] { background: #fff6dd !important; border-color: #e7c675 !important; }
 	html.tz-game div#mtop a#plus span.plus_text { font-weight: bold; }
 }
+/* v5: fixed menu grid, real-height artwork, modern newsboxes. */
+@media (max-width: 979px) {
+	html.tz-game #dynamic_header {
+		height: calc(100vw * var(--kian-art-ratio, .09)) !important;
+		max-height: none;
+		background-size: 100% 100% !important;
+	}
+	html.tz-game #side_navi {
+		display: grid !important;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 6px !important;
+		padding: 10px !important;
+		max-width: 520px;
+		margin: 0 auto !important;
+	}
+	html.tz-game #side_navi p a {
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		height: 36px;
+		padding: 0 4px !important;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: 12px;
+		border-radius: 12px !important;
+		box-sizing: border-box;
+	}
+}
+
+/* Newsboxes: card look on desktop and phones. */
+html.tz-game #side_info h5.tz-nb-title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: #6a3f0c;
+	font-size: 14px;
+}
+html.tz-game #side_info h5.tz-nb-title::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 2px;
+	background: linear-gradient(#f3c45a, #c8902e);
+}
+html.tz-game #side_info div.news {
+	background: #fffaf0 !important;
+	border: 1px solid #ead9b8 !important;
+	border-radius: 14px;
+	padding: 6px 8px !important;
+	box-shadow: 0 2px 8px rgba(59, 42, 20, .08);
+	box-sizing: border-box;
+}
+html.tz-game #side_info div.news table { width: 100% !important; border-collapse: collapse; background: none !important; }
+html.tz-game #side_info div.news tr + tr td { border-top: 1px solid #f1e5cc; }
+html.tz-game #side_info div.news td {
+	padding: 5px 2px !important;
+	font-size: 12px;
+	color: #5a4528;
+	background: none !important;
+	vertical-align: middle;
+}
+html.tz-game #side_info div.news td:first-child b { font-weight: normal; color: #7a6544; }
+html.tz-game #side_info div.news td + td { text-align: left; white-space: nowrap; }
+html.tz-game #side_info div.news td + td,
+html.tz-game #side_info div.news td + td b { font-size: 0; }
+html.tz-game #side_info div.news td + td font,
+html.tz-game #side_info div.news td + td font b {
+	display: inline-block;
+	font-size: 12px;
+	font-weight: bold;
+	color: #9a5f12 !important;
+	background: #fff1cf;
+	border-radius: 10px;
+	padding: 1px 8px;
+}
+html.tz-game #side_info div.news td + td font b { background: none; padding: 0; }
+@media (min-width: 980px) {
+	html.tz-game #side_info div.news { width: 198px !important; margin-left: 0 !important; }
+}
+@media (max-width: 979px) {
+	html.tz-game #side_info #qge { animation: kianQuestBob 2.6s ease-in-out infinite; box-shadow: 0 4px 12px rgba(59, 42, 20, .35); }
+	@keyframes kianQuestBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+}
+@media (min-width: 980px) {
+	html.tz-game #side_info div.news { padding: 6px !important; }
+	html.tz-game #side_info div.news td { font-size: 11px; }
+	html.tz-game #side_info div.news td + td font,
+	html.tz-game #side_info div.news td + td font b { font-size: 11px; padding: 1px 5px; }
+	html.tz-game #side_info div.news td + td font b { padding: 0; }
+}
