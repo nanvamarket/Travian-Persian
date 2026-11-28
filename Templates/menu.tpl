@@ -146,12 +146,6 @@ $idUser      = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0;
         </a>
     </p>
 	
-	<!-- Discord -->
-	<p>
-		<a href="https://discord.gg/Bg9w8w9ft" target="_blank" rel="noopener noreferrer" style="color: #d32f2f; font-weight: bold;">
-			Discord
-		</a>
-	</p>
 
     <!-- Plus / Support / Custom links -->
     <p>
@@ -163,6 +157,7 @@ $idUser      = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0;
         if($idUser != 1) {
         ?>
             <a href="plus.php?id=3">
+                <?php if (defined('TZ_PLUS_MENU_LABEL')) { echo TZ_PLUS_MENU_LABEL; } else { ?>
                 <?php echo TZ_TRAVIANZ; ?>
                 <b>
                     <span class="plus_g">P</span>
@@ -170,6 +165,7 @@ $idUser      = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0;
                     <span class="plus_g">u</span>
                     <span class="plus_o">s</span>
                 </b>
+                <?php } ?>
             </a>
         <?php
         }

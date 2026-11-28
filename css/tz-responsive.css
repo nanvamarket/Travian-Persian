@@ -568,3 +568,54 @@ html.tz-game h5.tz-nb-title, html.tz-landing h5.tz-nb-title {
 @media (min-width: 980px) {
 	html.tz-game #side_info h5.tz-nb-title { width: 198px; margin-left: 0; }
 }
+
+/* Kian footer logo (2x image shown at the classic 179x34 size). */
+html.tz-game div#footer div#mfoot,
+html.tz-landing div#footer div#mfoot {
+	background-image: url("../gpack/travian_default/images/footer_logo_kian.png") !important;
+	background-size: 179px 34px !important;
+}
+
+/* Phones and tablets: the tribe advisor becomes a round floating button
+   (bottom-left; the chat button sits bottom-right). Tapping it opens the
+   quests exactly like before. */
+@media (max-width: 979px) {
+	html.tz-game #side_info #qge {
+		position: fixed !important;
+		left: 14px;
+		bottom: 18px;
+		z-index: 800;
+		width: 66px;
+		height: 66px;
+		margin: 0 !important;
+		padding: 0 !important;
+		border-radius: 50%;
+		overflow: hidden;
+		background: radial-gradient(circle at 50% 35%, #fffaf0 0%, #f3e2bd 100%) !important;
+		border: 3px solid #c8902e !important;
+		box-shadow: 0 3px 10px rgba(59, 42, 20, .35), 0 0 0 0 rgba(200, 144, 46, .6);
+		animation: kianQuestPulse 2.4s ease-out infinite;
+		display: block !important;
+	}
+	html.tz-game #side_info #qge img {
+		position: absolute !important;
+		top: 4px;
+		left: 50%;
+		transform: translateX(-50%);
+		height: 128px !important;
+		max-height: none !important;
+		width: auto !important;
+		margin: 0 !important;
+	}
+	@keyframes kianQuestPulse {
+		0%   { box-shadow: 0 3px 10px rgba(59, 42, 20, .35), 0 0 0 0 rgba(200, 144, 46, .55); }
+		70%  { box-shadow: 0 3px 10px rgba(59, 42, 20, .35), 0 0 0 12px rgba(200, 144, 46, 0); }
+		100% { box-shadow: 0 3px 10px rgba(59, 42, 20, .35), 0 0 0 0 rgba(200, 144, 46, 0); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html.tz-game #side_info #qge { animation: none; }
+	}
+}
+@media (max-width: 979px) {
+	html.tz-game #footer { padding-bottom: 90px !important; }
+}
