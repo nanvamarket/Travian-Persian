@@ -3596,3 +3596,6 @@ tz_def('TZ_NB_RELEASED', 'آزاد شد');
 tz_def('TZ_NO_TROOPS', 'نیرویی در دهکده نیست');
 tz_def('TZ_PLUS_MENU_LABEL', 'کیان <b><span class="plus_g">پلا</span><span class="plus_o">س</span></b>');
 tz_def('TZ_ALL_RIGHTS', 'تمامی حقوق محفوظ است');
+tz_def('TZ_TAB_FIELDS', 'منابع');
+tz_def('TZ_TAB_VILLAGE', 'دهکده');
+tz_def('TZ_TAB_NAV', 'منوی اصلی');

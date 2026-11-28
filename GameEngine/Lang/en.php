@@ -4466,3 +4466,6 @@ tz_def('TZ_NB_WW_DONE', 'WW Village');
 tz_def('TZ_NB_PLAN_DONE', 'Construction Plan');
 tz_def('TZ_NB_RELEASED', 'Released');
 tz_def('TZ_NO_TROOPS', 'none');
+tz_def('TZ_TAB_FIELDS', 'Fields');
+tz_def('TZ_TAB_VILLAGE', 'Village');
+tz_def('TZ_TAB_NAV', 'Main menu');

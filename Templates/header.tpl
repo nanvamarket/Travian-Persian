@@ -485,3 +485,28 @@ if ($hour > 1759 || $hour < 500) {
     </div>
 
 </div>
+<?php
+/**
+ * Kian mobile tab bar: the five main buttons as an app-style bar at the
+ * bottom of the screen. Shown on phones and tablets only (css/tz-responsive.css).
+ */
+$tzTabPage  = basename(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '');
+$tzTabRepNew = in_array($class, array('i1', 'i2'), true);
+$tzTabMsgNew = in_array($class, array('i1', 'i3'), true);
+$tzTabs = array(
+    array($dorf1Link, 'dorf1.php', defined('TZ_TAB_FIELDS') ? TZ_TAB_FIELDS : 'Fields', '<path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 13c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M12 9c-2 0-3.5-1.5-3.5-4C10.5 5 12 6.5 12 9z"/><path d="M12 9c2 0 3.5-1.5 3.5-4C13.5 5 12 6.5 12 9z"/>', false),
+    array($dorf2Link, 'dorf2.php', defined('TZ_TAB_VILLAGE') ? TZ_TAB_VILLAGE : 'Village', '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', false),
+    array('karte.php', 'karte.php', MAP, '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/>', false),
+    array('statistiken.php', 'statistiken.php', STATISTICS, '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>', false),
+    array($reportsLink, 'berichte.php', REPORTS, '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h7"/>', $tzTabRepNew),
+    array('nachrichten.php', 'nachrichten.php', MESSAGES, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', $tzTabMsgNew),
+);
+?>
+<nav id="kianTabbar" aria-label="<?php echo defined('TZ_TAB_NAV') ? TZ_TAB_NAV : 'Main'; ?>">
+<?php foreach ($tzTabs as $tzTab) { ?>
+    <a href="<?php echo $tzTab[0]; ?>" class="kianTab<?php echo ($tzTabPage === $tzTab[1]) ? ' active' : ''; ?>">
+        <span class="kianTabIco"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $tzTab[3]; ?></svg><?php if ($tzTab[4]) { ?><i class="kianTabDot"></i><?php } ?></span>
+        <span class="kianTabTxt"><?php echo $tzTab[2]; ?></span>
+    </a>
+<?php } ?>
+</nav>

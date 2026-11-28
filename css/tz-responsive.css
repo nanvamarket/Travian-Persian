@@ -582,8 +582,8 @@ html.tz-landing div#footer div#mfoot {
 @media (max-width: 979px) {
 	html.tz-game #side_info #qge {
 		position: fixed !important;
-		left: 14px;
-		bottom: 18px;
+		left: 12px;
+		bottom: calc(78px + env(safe-area-inset-bottom, 0px));
 		z-index: 800;
 		width: 66px;
 		height: 66px;
@@ -617,5 +617,204 @@ html.tz-landing div#footer div#mfoot {
 	}
 }
 @media (max-width: 979px) {
-	html.tz-game #footer { padding-bottom: 90px !important; }
+	html.tz-game #footer { padding-bottom: 160px !important; }
+}
+
+/* =====================================================================
+   Phones and tablets: app-style tab bar at the bottom with the five main
+   buttons; the top header keeps hero, Plus and gold. Quest window becomes
+   a centered card that fits the screen.
+   ===================================================================== */
+#kianTabbar { display: none; }
+@media (max-width: 979px) {
+	html.tz-game #kianTabbar {
+		display: flex;
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 950;
+		direction: rtl;
+		height: calc(62px + env(safe-area-inset-bottom, 0px));
+		padding: 4px 4px env(safe-area-inset-bottom, 0px);
+		box-sizing: border-box;
+		background: linear-gradient(#fffaf0, #f6ead0);
+		border-top: 1px solid var(--kian-line);
+		box-shadow: 0 -3px 12px rgba(59, 42, 20, .14);
+	}
+	html.tz-game #kianTabbar a.kianTab {
+		flex: 1 1 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 2px;
+		min-width: 0;
+		color: #7a6544;
+		text-decoration: none;
+		border-radius: 12px;
+		font-size: 11px;
+		line-height: 1.2;
+		-webkit-tap-highlight-color: transparent;
+	}
+	html.tz-game #kianTabbar .kianTabIco {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 30px;
+		border-radius: 15px;
+		transition: background .15s;
+	}
+	html.tz-game #kianTabbar .kianTabTxt {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	html.tz-game #kianTabbar a.kianTab.active { color: #3b2a14; font-weight: bold; }
+	html.tz-game #kianTabbar a.kianTab.active .kianTabIco {
+		background: linear-gradient(#f3c45a, #d79a32);
+		color: #3b2a14;
+		box-shadow: 0 2px 6px rgba(176, 112, 42, .35);
+	}
+	html.tz-game #kianTabbar a.kianTab:active .kianTabIco { background: #efdcb4; }
+	html.tz-game #kianTabbar .kianTabDot {
+		position: absolute;
+		top: 1px;
+		right: 5px;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #d32f2f;
+		border: 2px solid #fffaf0;
+	}
+
+	/* The round buttons move to the tab bar. */
+	html.tz-game #mtop a#n1,
+	html.tz-game #mtop a#n2,
+	html.tz-game #mtop a#n3,
+	html.tz-game #mtop a#n4,
+	html.tz-game #mtop div#n5 { display: none !important; }
+
+	/* Chat button above the tab bar. */
+	html.tz-game #gchat_root #gchat_bubble { bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important; right: 12px !important; }
+	html.tz-game #gchat_root #gchat_panel { bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important; }
+
+	/* Quest window: centered card on the screen. */
+	html.tz-game div#ce div.popup3 {
+		position: fixed !important;
+		left: 50% !important;
+		top: 52px !important;
+		transform: translateX(-50%);
+		width: calc(100vw - 16px) !important;
+		max-width: 470px;
+		height: auto !important;
+		max-height: calc(100vh - 140px);
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		padding: 40px 12px 14px !important;
+		box-sizing: border-box;
+		display: block !important;
+		background: #fffaf0 !important;
+		border: 2px solid #c8902e !important;
+		border-radius: 16px;
+		box-shadow: 0 12px 40px rgba(0, 0, 0, .4);
+		z-index: 1000;
+	}
+	html.tz-game div#ce div.popup3 div#drag { display: none !important; }
+	html.tz-game div#ce div.popup3 img.popup4 {
+		top: 6px !important;
+		right: 6px !important;
+		z-index: 5;
+	}
+	html.tz-game div#ce div.popup3 div#popup3,
+	html.tz-game div.quest div#qstd {
+		width: auto !important;
+		max-width: 100%;
+	}
+	html.tz-game div.quest div#qstbg {
+		position: relative !important;
+		left: auto !important;
+		top: auto !important;
+		width: 100% !important;
+		height: 150px !important;
+		margin-top: 8px;
+		background-size: contain !important;
+		background-repeat: no-repeat !important;
+		background-color: transparent !important;
+	}
+	html.tz-game div#ce div.popup3 table { width: 100% !important; max-width: 100%; font-size: 12px; }
+	html.tz-game div#ce div.popup3 td,
+	html.tz-game div#ce div.popup3 th { padding: 4px 3px !important; }
+	html.tz-game div#ce div.popup3 h1 { font-size: 18px !important; }
+}
+@media (max-width: 979px) {
+	html.tz-game body { padding-bottom: 0; }
+}
+@media (max-width: 979px) {
+	/* Quest window: undo the desktop centering margin. */
+	html.tz-game div#ce div.popup3 { margin: 0 !important; right: auto !important; }
+
+	/* Top header on phones: hero, Plus and gold in one tidy row. */
+	html.tz-game #header { height: auto !important; min-height: 0 !important; }
+	html.tz-game div#mtop {
+		zoom: 1 !important;
+		display: flex !important;
+		flex-direction: row-reverse;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+		width: auto !important;
+		max-width: 520px;
+		height: auto !important;
+		margin: 0 auto !important;
+		padding: 6px 12px !important;
+		top: 0 !important;
+		box-sizing: border-box;
+	}
+	html.tz-game div#mtop > .clear { display: none; }
+	html.tz-game div#mtop #tzHeroBox {
+		position: relative !important;
+		left: auto !important;
+		top: auto !important;
+		margin: 0 !important;
+		flex: 0 0 auto;
+	}
+	html.tz-game div#mtop a#plus {
+		float: none !important;
+		margin: 0 auto !important;
+		flex: 0 0 auto;
+	}
+	html.tz-game div#mtop #goldHeader {
+		position: relative !important;
+		left: auto !important;
+		top: auto !important;
+		flex: 0 0 auto;
+	}
+	html.tz-game div#mtop #wrapper {
+		width: auto !important;
+		flex: 0 0 auto;
+		order: 0;
+	}
+}
+@media (max-width: 979px) {
+	/* Clean header band on phones; items centered on one line. */
+	html.tz-game #header {
+		background: linear-gradient(#fffaf0, #f3e4c4) !important;
+		border-bottom: 1px solid var(--kian-line);
+	}
+	html.tz-game div#mtop > * { align-self: center; }
+	html.tz-game div#mtop a#plus { position: static !important; }
+	html.tz-game body div#mtop #goldHeader { margin: 0 !important; transform: none !important; }
+	html.tz-game body #wrapper > #container {
+		position: static !important;
+		left: auto !important;
+		top: auto !important;
+		width: 30px !important;
+		height: 30px !important;
+		margin: 0 !important;
+	}
+	html.tz-game div#mtop #wrapper { height: auto !important; }
 }
