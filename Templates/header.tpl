@@ -511,16 +511,29 @@ $tzTabs = array(
 <?php } ?>
 </nav>
 <script type="text/javascript">
+/* Phones: keep the tab bar pinned to the visible bottom of the screen.
+   It is moved to <body> so no parent box can carry it down the page, and
+   it is placed from the visual viewport, so browser toolbars and zoom
+   never push it out of view. */
 (function () {
-    var bar = document.getElementById('kianTabbar'), vv = window.visualViewport;
-    if (!bar || !vv) { return; }
+    var bar = document.getElementById('kianTabbar');
+    if (!bar) { return; }
+    if (bar.parentNode !== document.body) { document.body.appendChild(bar); }
+    var vv = window.visualViewport;
+    if (!vv) { return; }
     function place() {
-        var gap = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-        bar.style.transform = gap > 0 ? 'translateY(-' + Math.round(gap) + 'px)' : '';
+        if (getComputedStyle(bar).display === 'none') { return; }
+        var top = vv.offsetTop + vv.height - bar.offsetHeight - 12;
+        bar.style.top = Math.round(top) + 'px';
+        bar.style.bottom = 'auto';
+        bar.style.transform = 'none';
     }
     vv.addEventListener('resize', place);
     vv.addEventListener('scroll', place);
+    window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('orientationchange', function () { setTimeout(place, 300); });
     place();
+    setTimeout(place, 500);
 })();
 </script>
 <script type="text/javascript">
