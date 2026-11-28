@@ -3599,3 +3599,5 @@ tz_def('TZ_ALL_RIGHTS', 'تمامی حقوق محفوظ است');
 tz_def('TZ_TAB_FIELDS', 'منابع');
 tz_def('TZ_TAB_VILLAGE', 'دهکده');
 tz_def('TZ_TAB_NAV', 'منوی اصلی');
+tz_def('TZ_PLUS_BTN', '<span class="plus_g">پلا</span><span class="plus_o">س</span>');
+tz_def('TZ_DEFAULT_VILLAGE_NAME', 'دهکدهٔ %s');

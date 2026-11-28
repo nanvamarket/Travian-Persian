@@ -283,12 +283,12 @@ if ($hour > 1759 || $hour < 500) {
         <a href="plus.php" id="plus">
 
             <span class="plus_text">
-
+<?php if (defined('TZ_PLUS_BTN')) { echo TZ_PLUS_BTN; } else { ?>
                 <span class="plus_g">P</span>
                 <span class="plus_o">l</span>
                 <span class="plus_g">u</span>
                 <span class="plus_o">s</span>
-
+<?php } ?>
             </span>
 
             <img src="img/x.gif"
@@ -510,3 +510,16 @@ $tzTabs = array(
     </a>
 <?php } ?>
 </nav>
+<script type="text/javascript">
+(function () {
+    var bar = document.getElementById('kianTabbar'), vv = window.visualViewport;
+    if (!bar || !vv) { return; }
+    function place() {
+        var gap = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+        bar.style.transform = gap > 0 ? 'translateY(-' + Math.round(gap) + 'px)' : '';
+    }
+    vv.addEventListener('resize', place);
+    vv.addEventListener('scroll', place);
+    place();
+})();
+</script>

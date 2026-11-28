@@ -909,3 +909,23 @@ html.tz-landing div#footer div#mfoot {
 	html.tz-game #gchat_root #gchat_bubble { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
 	html.tz-game #footer { padding-bottom: 210px !important; }
 }
+/* v4: full header artwork, whole menu visible, Persian Plus. */
+@media (max-width: 979px) {
+	html.tz-game #dynamic_header {
+		height: calc(100vw * 99 / 1099) !important;
+		max-height: 88px;
+		background-size: 100% auto !important;
+		background-position: center top !important;
+	}
+	html.tz-game #side_navi {
+		flex-wrap: wrap !important;
+		justify-content: center;
+		overflow-x: visible !important;
+		gap: 6px !important;
+		padding: 10px 8px 4px !important;
+	}
+	html.tz-game #side_navi p a { padding: 6px 12px !important; }
+	html.tz-game #side_navi a[href="logout.php"] { order: 99; color: #b3261e !important; border-color: #f0c7c2 !important; }
+	html.tz-game #side_navi a[href^="plus.php"] { background: #fff6dd !important; border-color: #e7c675 !important; }
+	html.tz-game div#mtop a#plus span.plus_text { font-weight: bold; }
+}
