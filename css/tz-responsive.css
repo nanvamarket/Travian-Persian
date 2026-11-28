@@ -397,3 +397,150 @@ html.tz-landing .grit #screenshots {
 		padding: 0 !important;
 	}
 }
+
+/* =====================================================================
+   Kian mobile UI v2 (step 1: village fields page and shared frame).
+   Phones and tablets only; desktop (980px+) is unchanged.
+   ===================================================================== */
+@media (max-width: 979px) {
+	html.tz-game {
+		--kian-ink: #3b2a14;
+		--kian-card: #fffaf0;
+		--kian-line: #ead9b8;
+		--kian-accent: #b0702a;
+	}
+	html.tz-game body { padding-top: 44px; }
+
+	/* Resources always visible: fixed bar on top of the screen. */
+	html.tz-game #res {
+		position: fixed !important;
+		top: 0 !important;
+		left: 0 !important;
+		right: 0 !important;
+		z-index: 900;
+		background: rgba(255, 250, 240, .97);
+		border-bottom: 1px solid var(--kian-line);
+		box-shadow: 0 2px 8px rgba(59, 42, 20, .12);
+	}
+	html.tz-game #resWrap { padding: 4px 4px 3px !important; }
+	html.tz-game #resWrap table { width: 100%; max-width: 520px; border-collapse: collapse; }
+	html.tz-game #resWrap td { padding: 2px 1px !important; font-size: 13px; font-weight: bold; color: var(--kian-ink); white-space: nowrap; }
+	html.tz-game #mid { padding-top: 0 !important; }
+	html.tz-game #mid > br { display: none; }
+
+	/* Menu chips. */
+	html.tz-game #side_navi {
+		border-bottom: 0 !important;
+		padding: 8px 10px !important;
+		scroll-padding: 10px;
+	}
+	html.tz-game #side_navi p a {
+		background: var(--kian-card) !important;
+		border: 1px solid var(--kian-line) !important;
+		color: var(--kian-ink) !important;
+		border-radius: 18px !important;
+		padding: 6px 14px !important;
+		font-size: 13px;
+		box-shadow: 0 1px 2px rgba(59, 42, 20, .08);
+	}
+
+	/* Page title. */
+	html.tz-game #content > h1 { font-size: 20px !important; margin: 4px 0 0 !important; color: var(--kian-ink); }
+
+	/* Shared card look for the boxes under the map. */
+	html.tz-game #content.village1 #map_details > br { display: none; }
+	html.tz-game #content.village1 #map_details {
+		display: block !important;
+		width: auto !important;
+		max-width: 520px;
+		padding: 0 4px;
+		box-sizing: border-box;
+	}
+	html.tz-game #content.village1 #production,
+	html.tz-game #content.village1 #troops,
+	html.tz-game #content.village1 #building_contract,
+	html.tz-game #side_info .news {
+		display: block !important;
+		width: auto !important;
+		max-width: 520px;
+		margin: 10px auto 0 !important;
+		padding: 10px !important;
+		background: var(--kian-card) !important;
+		border: 1px solid var(--kian-line) !important;
+		border-radius: 14px;
+		box-sizing: border-box;
+		float: none !important;
+		position: static !important;
+	}
+	html.tz-game #content.village1 #production thead,
+	html.tz-game #content.village1 #troops thead,
+	html.tz-game #content.village1 #building_contract thead { display: block; }
+	html.tz-game #content.village1 #production th,
+	html.tz-game #content.village1 #troops th,
+	html.tz-game #content.village1 #building_contract th {
+		display: block;
+		text-align: right !important;
+		font-size: 14px;
+		color: var(--kian-ink);
+		padding: 0 2px 8px !important;
+		background: none !important;
+		border: 0 !important;
+	}
+
+	/* Production: four tiles in a 2x2 grid. */
+	html.tz-game #content.village1 #production tbody {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+	html.tz-game #content.village1 #production tbody tr {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		background: #fff;
+		border: 1px solid var(--kian-line);
+		border-radius: 10px;
+		padding: 6px 8px;
+	}
+	html.tz-game #content.village1 #production td { padding: 0 !important; border: 0 !important; background: none !important; width: auto !important; }
+	html.tz-game #content.village1 #production td.res { flex: 1; color: #6b5536; font-size: 12px; }
+	html.tz-game #content.village1 #production td.num { font-size: 15px; font-weight: bold; color: var(--kian-ink); }
+	html.tz-game #content.village1 #production td.per { display: none; }
+	html.tz-game #content.village1 #production td.num::after { content: "/ساعت"; font-size: 10px; font-weight: normal; color: #8a7556; margin-right: 2px; }
+
+	/* Troops and build queue. */
+	html.tz-game #content.village1 #troops tbody,
+	html.tz-game #content.village1 #building_contract tbody { display: table; width: 100%; }
+	html.tz-game #content.village1 #troops td,
+	html.tz-game #content.village1 #building_contract td { border: 0 !important; background: none !important; padding: 4px 2px !important; }
+
+	/* Side info: smaller advisor, no empty gaps. */
+	html.tz-game #side_info { padding: 4px 10px 10px !important; }
+	html.tz-game #side_info #anm { height: 0 !important; }
+	html.tz-game #side_info #qge { text-align: center; margin-top: 10px; }
+	html.tz-game #side_info #qge img { max-height: 130px; width: auto !important; }
+	html.tz-game #side_info .news { text-align: right; }
+	html.tz-game #side_info .news table { width: 100% !important; }
+	html.tz-game #side_info h5 { text-align: center; margin-top: 14px !important; }
+	html.tz-game #side_info h5, html.tz-game #side_info .news h5 { margin: 0 0 6px !important; }
+}
+
+/* Village fields map: fill the phone width (zoom keeps the clickable areas aligned). */
+@media (max-width: 979px) {
+	html.tz-game #content.village1 #village_map { zoom: 1.5; }
+}
+@media (max-width: 579px) {
+	html.tz-game #content.village1 #village_map { zoom: 1.3; }
+}
+@media (max-width: 413px) {
+	html.tz-game #content.village1 #village_map { zoom: 1.18; }
+}
+@media (max-width: 374px) {
+	html.tz-game #content.village1 #village_map { zoom: 1.06; }
+}
+@media (max-width: 979px) {
+	html.tz-game #content.village1 #building_contract { margin: 10px auto 0 !important; width: calc(100% - 8px) !important; max-width: 512px; }
+}
+@media (max-width: 579px) {
+	html.tz-game #header { min-height: 50px !important; height: 50px !important; }
+}
