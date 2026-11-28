@@ -854,3 +854,58 @@ html.tz-landing div#footer div#mfoot {
 	html.tz-game #kianTabbar a.kianTab:active .kianTabIco { transform: scale(.92); }
 	html.tz-game #kianTabbar .kianTabDot { top: -1px; right: -1px; width: 11px; height: 11px; border-width: 2px; }
 }
+/* v3: floating tab bar and full-figure advisor. */
+@media (max-width: 979px) {
+	html.tz-game #kianTabbar {
+		left: 10px;
+		right: 10px;
+		bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+		height: 72px;
+		padding: 6px 4px 4px;
+		border: 1px solid #ecdcbb;
+		border-radius: 24px;
+		box-shadow: 0 8px 24px rgba(59, 42, 20, .28), 0 1px 0 #fff inset;
+	}
+	html.tz-game #kianTabbar a.kianTab { font-size: 12px; }
+	html.tz-game #kianTabbar .kianTabIco { width: 42px; height: 42px; background-size: 36px 36px; }
+	html.tz-game #kianTabbar a.kianTab.active .kianTabIco { width: 50px; height: 50px; background-size: 42px 42px; }
+
+	/* Advisor: whole figure on a small card, not cut inside a circle. */
+	html.tz-game #side_info #qge {
+		left: 12px;
+		bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+		width: 74px;
+		height: 100px;
+		border-radius: 18px;
+		overflow: visible;
+		background: #fff !important;
+		border: 3px solid #e0a63c !important;
+	}
+	html.tz-game #side_info #qge img {
+		position: static !important;
+		transform: none;
+		display: block;
+		width: 100% !important;
+		height: 100% !important;
+		object-fit: contain;
+		border-radius: 15px;
+	}
+	html.tz-game #side_info #qge::after {
+		content: "!";
+		position: absolute;
+		top: -9px;
+		right: -9px;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		background: #d32f2f;
+		color: #fff;
+		font: bold 14px/22px sans-serif;
+		text-align: center;
+		border: 2px solid #fff;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+		pointer-events: none;
+	}
+	html.tz-game #gchat_root #gchat_bubble { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+	html.tz-game #footer { padding-bottom: 210px !important; }
+}
