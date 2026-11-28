@@ -10,9 +10,7 @@
  */
 ?>
 
-<h5>
-    <img src="../img/en/t2/newsbox3.gif" alt="<?php echo EDIT_NEWSBOX3; ?>" />
-</h5>
+<h5 class="tz-nb-title"><?php echo EDIT_NEWSBOX3; ?></h5>
 
 <div class="news">
 

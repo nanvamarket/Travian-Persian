@@ -517,8 +517,19 @@ html.tz-landing .grit #screenshots {
 	/* Side info: smaller advisor, no empty gaps. */
 	html.tz-game #side_info { padding: 4px 10px 10px !important; }
 	html.tz-game #side_info #anm { height: 0 !important; }
-	html.tz-game #side_info #qge { text-align: center; margin-top: 10px; }
-	html.tz-game #side_info #qge img { max-height: 130px; width: auto !important; }
+	html.tz-game #side_info #qge {
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
+		max-width: 520px;
+		margin: 12px auto 0;
+		padding: 8px !important;
+		background: var(--kian-card);
+		border: 1px solid var(--kian-line);
+		border-radius: 14px;
+		box-sizing: border-box;
+	}
+	html.tz-game #side_info #qge img { max-height: 120px; width: auto !important; margin: 0 auto !important; }
 	html.tz-game #side_info .news { text-align: right; }
 	html.tz-game #side_info .news table { width: 100% !important; }
 	html.tz-game #side_info h5 { text-align: center; margin-top: 14px !important; }
@@ -543,4 +554,17 @@ html.tz-landing .grit #screenshots {
 }
 @media (max-width: 579px) {
 	html.tz-game #header { min-height: 50px !important; height: 50px !important; }
+}
+
+/* Newsbox headings as text (was an English picture). */
+html.tz-game h5.tz-nb-title, html.tz-landing h5.tz-nb-title {
+	color: #5f9e1e;
+	font-size: 15px;
+	font-weight: bold;
+	text-align: center;
+	margin: 14px 0 6px;
+	background: none;
+}
+@media (min-width: 980px) {
+	html.tz-game #side_info h5.tz-nb-title { width: 198px; margin-left: 0; }
 }

@@ -65,7 +65,7 @@ $slots = [
                 <td class="pla"><a href="spieler.php?uid=<?php echo $owner;?>"><?php echo htmlspecialchars($ownername);?></a></td>
                 <td class="ha"><?php echo (int)$pop;?></td>
                 <td class="aligned_coords"><div class="cox">(<?php echo $coor['x'];?></div><div class="pi">|</div><div class="coy"><?php echo $coor['y'];?>)</div></td>
-                <td class="dat"><?php echo date('d.m.Y', $vcreated);?></td>
+                <td class="dat"><?php echo tz_date('d.m.Y', $vcreated);?></td>
             </tr>
             <?php endforeach; if (!$hasSlots):?>
             <tr><td colspan="6" class="none"><?php echo NONE_CONQUERED_BY_VILLAGE;?></td></tr>

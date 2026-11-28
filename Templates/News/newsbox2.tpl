@@ -14,8 +14,8 @@
 // STATIC ARRAYS (nemodificate logic)
 // ======================================================
 $textArray = array(
-    array("Natars Spawn", "WW Spawn", "WW Plan Spawn"),
-    array("Natars Tribe", "WW Village", "Construction Plan")
+    array(TZ_NB_NATARS_SPAWN, TZ_NB_WW_SPAWN, TZ_NB_PLAN_SPAWN),
+    array(TZ_NB_NATARS_DONE, TZ_NB_WW_DONE, TZ_NB_PLAN_DONE)
 );
 
 $spawnTimeArray = array(
@@ -42,7 +42,7 @@ $serverStart = strtotime(START_DATE);
 $total = count($spawnTimeArray);
 ?>
 
-<h5><img src="img/en/t2/newsbox2.gif" alt="<?php echo EDIT_NEWSBOX2; ?>"></h5>
+<h5 class="tz-nb-title"><?php echo EDIT_NEWSBOX2; ?></h5>
 
 <div class="news">
 <table width="100%">
@@ -72,13 +72,13 @@ if (!empty($areSpawned[$i])) {
 // DATA / STATUS (identic logic)
 // ======================================================
 if (!empty($areSpawned[$i])) {
-    echo "Released";
+    echo TZ_NB_RELEASED;
 } else {
     // secunde totale până la spawn
     $interval = $spawnTimeArray[$i] * 86400;
 
     // data finală
-    echo date('d.m.Y', $serverStart + $interval);
+    echo tz_date('d.m.Y', $serverStart + $interval);
 }
 ?>
 </font></b>

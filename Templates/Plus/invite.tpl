@@ -64,7 +64,7 @@ See you in game!</textarea></p>
         ?>
         <tr <?= $rewarded ?>>
             <td><?= $inv['id'] ?></td>
-            <td><?= date('j.m.y', $inv['regtime']) ?></td>
+            <td><?= tz_date('j.m.y', $inv['regtime']) ?></td>
             <td><?= $totalPop ?></td>
             <td><?= $vilCount ?><?= $vilCount >= 2 ? ' ✓' : '' ?></td>
         </tr>

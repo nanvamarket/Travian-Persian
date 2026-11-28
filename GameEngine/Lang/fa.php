@@ -3573,3 +3573,24 @@ tz_def('TRIBE9_L1', 'نیاز به وقت زیاد');
 tz_def('TRIBE9_L2', 'غارتگران بی‌باک، حمله قوی');
 tz_def('TRIBE9_L3', 'دفاع ضعیف در اوایل بازی');
 tz_def('TRIBE9_L4', 'برای تازه‌کارها پیشنهاد نمی‌شود!');
+
+// Newsboxes and village overview (Kian)
+tz_def('TZ_NB_USERS', 'نفر');
+tz_def('TZ_NB_FAST', 'سریع');
+tz_def('TZ_NB_SLOW', 'آهسته');
+tz_def('TZ_NB_DAYS', 'روز');
+tz_def('TZ_NB_HOURS', 'ساعت');
+tz_def('TZ_NB_PEACE_NONE', 'ندارد');
+tz_def('TZ_NB_PEACE_NORMAL', 'عادی');
+tz_def('TZ_NB_PEACE_XMAS', 'کریسمس');
+tz_def('TZ_NB_PEACE_NEWYEAR', 'سال نو');
+tz_def('TZ_NB_PEACE_EASTER', 'عید پاک');
+tz_def('TZ_NB_UNKNOWN', 'نامشخص');
+tz_def('TZ_NB_NATARS_SPAWN', 'ظهور تورانیان');
+tz_def('TZ_NB_WW_SPAWN', 'ظهور شگفتی جهان');
+tz_def('TZ_NB_PLAN_SPAWN', 'ظهور نقشه‌های ساخت');
+tz_def('TZ_NB_NATARS_DONE', 'تورانیان ظاهر شدند');
+tz_def('TZ_NB_WW_DONE', 'دهکده‌های شگفتی جهان');
+tz_def('TZ_NB_PLAN_DONE', 'نقشه‌های ساخت');
+tz_def('TZ_NB_RELEASED', 'آزاد شد');
+tz_def('TZ_NO_TROOPS', 'نیرویی در دهکده نیست');

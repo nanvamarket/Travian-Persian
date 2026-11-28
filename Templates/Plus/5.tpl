@@ -52,7 +52,7 @@ $invited = $database->getInvitedUser($session->uid);
         ?>
         <tr>
             <td><?= $inv['id'] ?></td>
-            <td><?= date('j.m.y', $inv['regtime']) ?></td>
+            <td><?= tz_date('j.m.y', $inv['regtime']) ?></td>
             <td><?= $totalPop ?></td>
             <td><?= $vilCount ?> <?= $vilCount >= 2 ? '<span style="color:#0a0">✓</span>' : '' ?></td>
         </tr>

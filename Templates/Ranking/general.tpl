@@ -348,7 +348,7 @@ foreach ($troopChunks as $chunk):
 <tr>
 <td><?= $database->getAttackByDate(time()-(86400*$d))?></td>
 <td><?= $database->getAttackCasualties(time()-(86400*$d))?></td>
-<td><?= date("j. M", time()-(86400*$d))?></td>
+<td><?= tz_date("j. M", time()-(86400*$d))?></td>
 </tr>
 <?php endfor;?>
 </tbody>

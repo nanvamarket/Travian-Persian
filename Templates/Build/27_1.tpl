@@ -47,7 +47,7 @@ if (empty($ownArtifacts)) {
 } else {
     foreach($ownArtifacts as $ownArtifact){
         $ownArtifactInfo = Artifacts::getArtifactInfo($ownArtifact);
-        $conquered = !empty($ownArtifact['conquered']) ? date("d.m.Y H:i", $ownArtifact['conquered']) : '-';
+        $conquered = !empty($ownArtifact['conquered']) ? tz_date("d.m.Y H:i", $ownArtifact['conquered']) : '-';
         $villageName = $database->getVillageField($ownArtifact['vref'], "name") ?? '-';
 
         echo '<tr><td class="icon"><img class="artefact_icon_' . $ownArtifact['type'] . '" src="img/x.gif"></td>';

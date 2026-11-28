@@ -25,7 +25,7 @@ if (!function_exists('tz_i18n_head')) {
     {
         $base = htmlspecialchars((string) $base, ENT_QUOTES);
         $lang = defined('LANG') ? preg_replace('/[^a-z_]/', '', LANG) : 'en';
-        $ver  = '2';
+        $ver  = '3';
 
         echo "\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n";
         echo "\t<link rel=\"stylesheet\" type=\"text/css\" href=\"{$base}css/tz-responsive.css?v={$ver}\" />\n";

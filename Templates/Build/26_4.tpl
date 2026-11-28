@@ -84,7 +84,7 @@ $slots = array_filter($slots); // REMOVE 0
                     <div class="pi">|</div>
                     <div class="coy"><?php echo (int)$coor['y']; ?>)</div>
                 </td>
-                <td class="dat"><?php echo date('d.m.Y', (int)$villageData['created']); ?></td>
+                <td class="dat"><?php echo tz_date('d.m.Y', (int)$villageData['created']); ?></td>
             </tr>
         <?php 
             $i++;

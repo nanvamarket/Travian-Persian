@@ -1,4 +1,4 @@
-<h5><img src="img/en/t2/newsbox1.gif" alt="<?php echo EDIT_NEWSBOX1; ?>"></h5>
+<h5 class="tz-nb-title"><?php echo EDIT_NEWSBOX1; ?></h5>
 
 <?php
 /**
@@ -66,7 +66,7 @@ if ($top_query) {
 
 <tr>
 <td align="left"><b><?php echo TZ_ONLINE_USERS; ?></b></td>
-<td>: <font color="Red"><b><?php echo $online_total; ?> users</b></font></td>
+<td>: <font color="Red"><b><?php echo $online_total; ?> <?php echo TZ_NB_USERS; ?></b></font></td>
 </tr>
 
 <tr>
@@ -95,9 +95,9 @@ if ($top_query) {
 <?php
 // păstrăm exact logica originală
 if (CP == 0) {
-    echo "Fast";
+    echo TZ_NB_FAST;
 } else if (CP == 1) {
-    echo "Slow";
+    echo TZ_NB_SLOW;
 }
 ?>
 </font></b></td>
@@ -114,9 +114,9 @@ if (CP == 0) {
 <?php
 // logică identică, doar structurată mai clar
 if (MEDALINTERVAL >= 86400) {
-    echo (MEDALINTERVAL / 86400) . ' Days';
+    echo (MEDALINTERVAL / 86400) . ' ' . TZ_NB_DAYS;
 } else {
-    echo (MEDALINTERVAL / 3600) . ' Hours';
+    echo (MEDALINTERVAL / 3600) . ' ' . TZ_NB_HOURS;
 }
 ?>
 </font></b></td>
@@ -124,7 +124,7 @@ if (MEDALINTERVAL >= 86400) {
 
 <tr>
 <td><b><?php echo TZ_SERVER_START; ?></b></td>
-<td><b>: <font color="Red"><?php echo START_DATE; ?></font></b></td>
+<td><b>: <font color="Red"><?php $tzStart = DateTime::createFromFormat('d.m.Y', START_DATE); echo ($tzStart && function_exists('tz_format_date')) ? tz_format_date($tzStart, 'd.m.Y') : START_DATE; ?></font></b></td>
 </tr>
 
 <tr>
@@ -132,8 +132,8 @@ if (MEDALINTERVAL >= 86400) {
 <td><b>: <font color="Red">
 <?php
 // fallback safe pentru index
-$peaceTypes = array("None", "Normal", "Christmas", "New Year", "Easter");
-echo isset($peaceTypes[PEACE]) ? $peaceTypes[PEACE] : "Unknown";
+$peaceTypes = array(TZ_NB_PEACE_NONE, TZ_NB_PEACE_NORMAL, TZ_NB_PEACE_XMAS, TZ_NB_PEACE_NEWYEAR, TZ_NB_PEACE_EASTER);
+echo isset($peaceTypes[PEACE]) ? $peaceTypes[PEACE] : TZ_NB_UNKNOWN;
 ?>
 </font></b></td>
 </tr>
