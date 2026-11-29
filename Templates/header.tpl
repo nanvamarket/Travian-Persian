@@ -570,3 +570,28 @@ $tzTabs = array(
     setInterval(paint, 1000);
 })();
 </script>
+<script type="text/javascript">
+/* Phones: Kian Plus, Support and Logout as a small column beside the Plus button. */
+document.addEventListener('DOMContentLoaded', function () {
+    var nav = document.getElementById('side_navi');
+    var plusBtn = document.querySelector('#mtop a#plus');
+    if (!nav || !plusBtn) { return; }
+    var plus = nav.querySelector('a[href^="plus.php"]');
+    var support = null;
+    if (plus) {
+        var sib = plus.parentNode.querySelectorAll('a');
+        for (var i = 0; i < sib.length; i++) { if (sib[i] !== plus) { support = sib[i]; break; } }
+    }
+    var out = nav.querySelector('a[href="logout.php"]');
+    var col = document.createElement('div');
+    col.id = 'kianQuick';
+    [plus, support, out].forEach(function (a) {
+        if (!a) { return; }
+        var c = a.cloneNode(true);
+        c.removeAttribute('id');
+        col.appendChild(c);
+        a.classList.add('kian-moved');
+    });
+    if (col.children.length) { plusBtn.parentNode.insertBefore(col, plusBtn); }
+});
+</script>

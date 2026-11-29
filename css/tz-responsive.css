@@ -1064,3 +1064,33 @@ html.tz-game #side_info div.news td + td font b { background: none; padding: 0; 
 	html.tz-game body .wrapper { background: #fff !important; }
 	html.tz-game #side_navi { background: none !important; }
 }
+/* v7: Plus / Support / Logout stacked beside the Plus button on phones. */
+#kianQuick { display: none; }
+@media (max-width: 979px) {
+	html.tz-game #side_navi a.kian-moved { display: none !important; }
+	html.tz-game #kianQuick {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		flex: 0 0 auto;
+		align-self: center;
+	}
+	html.tz-game #kianQuick a {
+		display: block;
+		min-width: 74px;
+		padding: 3px 8px;
+		font-size: 11px;
+		line-height: 15px;
+		text-align: center;
+		white-space: nowrap;
+		color: var(--kian-ink, #3b2a14) !important;
+		background: #fffaf0;
+		border: 1px solid #ead9b8;
+		border-radius: 8px;
+		text-decoration: none;
+	}
+	html.tz-game #kianQuick a[href^="plus.php"] { background: #fff6dd; border-color: #e7c675; }
+	html.tz-game #kianQuick a[href="logout.php"] { color: #b3261e !important; border-color: #f0c7c2; }
+	html.tz-game #side_navi { padding-bottom: 8px !important; }
+	html.tz-game div#mtop { gap: 6px !important; padding: 2px 8px !important; }
+}
