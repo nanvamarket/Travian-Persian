@@ -1098,3 +1098,8 @@ html.tz-game #side_info div.news td + td font b { background: none; padding: 0; 
 	/* Quick links column at the far left of the top strip. */
 	html.tz-game div#mtop #kianQuick { order: 99; }
 }
+/* v8: no footer on game pages (phone and desktop). */
+html.tz-game #footer { display: none !important; }
+@media (max-width: 979px) {
+	html.tz-game body { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
