@@ -1103,3 +1103,55 @@ html.tz-game #footer { display: none !important; }
 @media (max-width: 979px) {
 	html.tz-game body { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 }
+/* v9: newsbox 1 on phones as compact icon tiles (3 per row). */
+@media (max-width: 979px) {
+	html.tz-game #side_info div.news.tz-nb1 { padding: 8px !important; }
+	html.tz-game #side_info div.news.tz-nb1 table,
+	html.tz-game #side_info div.news.tz-nb1 tbody {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+	}
+	html.tz-game #side_info div.news.tz-nb1 table { display: block; }
+	html.tz-game #side_info div.news.tz-nb1 tr {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1px;
+		min-width: 0;
+		padding: 6px 2px;
+		background: #fff;
+		border: 1px solid #f1e5cc;
+		border-radius: 10px;
+		text-align: center;
+	}
+	html.tz-game #side_info div.news.tz-nb1 tr::before { font-size: 18px; line-height: 22px; }
+	html.tz-game #side_info div.news.tz-nb1 td {
+		display: block;
+		padding: 0 !important;
+		border: 0 !important;
+		text-align: center !important;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	html.tz-game #side_info div.news.tz-nb1 td:first-child { order: 2; }
+	html.tz-game #side_info div.news.tz-nb1 td:first-child b { font-size: 10.5px; color: #8a7350; }
+	html.tz-game #side_info div.news.tz-nb1 td + td { order: 1; }
+	html.tz-game #side_info div.news.tz-nb1 td + td font,
+	html.tz-game #side_info div.news.tz-nb1 td + td font b { background: none; padding: 0; font-size: 13px; color: #6a3f0c !important; }
+	html.tz-game #side_info div.news.tz-nb1 tr.nb-top { grid-column: span 2; }
+	html.tz-game .nb-online::before { content: "👥"; }
+	html.tz-game .nb-speed::before { content: "⚡"; }
+	html.tz-game .nb-troops::before { content: "🐎"; }
+	html.tz-game .nb-evasion::before { content: "💨"; }
+	html.tz-game .nb-map::before { content: "🗺️"; }
+	html.tz-game .nb-expand::before { content: "🏘️"; }
+	html.tz-game .nb-protect::before { content: "🛡️"; }
+	html.tz-game .nb-medal::before { content: "🏅"; }
+	html.tz-game .nb-start::before { content: "📅"; }
+	html.tz-game .nb-peace::before { content: "🕊️"; }
+	html.tz-game .nb-top::before { content: "👑"; }
+}
