@@ -1021,3 +1021,46 @@ html.tz-game #side_info div.news td + td font b { background: none; padding: 0; 
 	html.tz-game #side_info div.news td + td font b { font-size: 11px; padding: 1px 5px; }
 	html.tz-game #side_info div.news td + td font b { padding: 0; }
 }
+/* v6: app-style phone layout. No header art, resource chips with
+   storage bars, slim player strip, compact menu. */
+@media (max-width: 979px) {
+	html.tz-game #dynamic_header { display: none !important; }
+
+	html.tz-game body { padding-top: 46px; }
+	html.tz-game #resWrap { padding: 5px 6px 4px !important; }
+	html.tz-game #resWrap table,
+	html.tz-game #resWrap tbody { display: block; width: 100%; max-width: 560px; margin: 0 auto !important; }
+	html.tz-game #resWrap tr {
+		display: grid;
+		grid-template-columns: 16px 1fr 16px 1fr 16px 1fr 16px 1fr 16px auto;
+		align-items: center;
+		column-gap: 3px;
+	}
+	html.tz-game #resWrap td { padding: 0 !important; font-size: 11.5px; letter-spacing: -.2px; }
+	html.tz-game #resWrap td img { display: block; }
+	html.tz-game #resWrap td[id^="l"] {
+		padding: 1px 0 5px !important;
+		text-align: center;
+		background: linear-gradient(90deg, var(--kian-bar, #5aa02c) var(--kian-p, 0%), #eadcc0 var(--kian-p, 0%)) no-repeat center bottom / 100% 3px;
+		border-radius: 2px;
+	}
+	html.tz-game #resWrap td.kian-full { color: #b3261e !important; --kian-bar: #d84a2e; }
+	html.tz-game #resWrap td.kian-near { --kian-bar: #e0a019; }
+	html.tz-game #resWrap td:last-child { padding-left: 2px !important; color: #7a6544; }
+
+	/* Slim player strip. */
+	html.tz-game div#mtop { padding: 2px 12px !important; gap: 10px; }
+	html.tz-game div#mtop #tzHeroBox { zoom: .72; }
+	html.tz-game div#mtop a#plus { zoom: .9; }
+
+	/* Compact menu: 4 small buttons per row. */
+	html.tz-game #side_navi { gap: 5px !important; padding: 8px 10px 4px !important; }
+	html.tz-game #side_navi p a { height: 30px; font-size: 12px; border-radius: 10px !important; }
+
+	html.tz-game #content > h1 { font-size: 18px !important; }
+
+	/* Plain app background instead of the sky strip and menu shadow. */
+	html.tz-game body,
+	html.tz-game body .wrapper { background: #fff !important; }
+	html.tz-game #side_navi { background: none !important; }
+}

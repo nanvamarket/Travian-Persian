@@ -551,3 +551,22 @@ $tzTabs = array(
     img.src = m[1];
 })();
 </script>
+<script type="text/javascript">
+/* Storage bars under each resource: fill = stock / capacity, amber near full, red when full. */
+(function () {
+    function paint() {
+        for (var i = 1; i <= 4; i++) {
+            var td = document.getElementById('l' + i);
+            if (!td) { continue; }
+            var m = /(\d+)\s*\/\s*(\d+)/.exec(td.textContent || '');
+            if (!m || +m[2] <= 0) { continue; }
+            var p = Math.min(100, Math.round(100 * m[1] / m[2]));
+            td.style.setProperty('--kian-p', p + '%');
+            td.classList.toggle('kian-full', p >= 100);
+            td.classList.toggle('kian-near', p >= 85 && p < 100);
+        }
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', paint); } else { paint(); }
+    setInterval(paint, 1000);
+})();
+</script>
