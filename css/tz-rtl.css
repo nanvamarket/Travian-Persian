@@ -1,21 +1,6 @@
 /* Persian / right-to-left support. Loaded only when the page language is RTL
    (see GameEngine/Lang/i18n_head.php). */
 
-@font-face {
-	font-family: 'Vazirmatn';
-	src: url('fonts/vazirmatn/Vazirmatn-Regular.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Vazirmatn';
-	src: url('fonts/vazirmatn/Vazirmatn-Bold.woff2') format('woff2');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
 html.tz-rtl body,
 html.tz-rtl input,
 html.tz-rtl button,
@@ -24,7 +9,7 @@ html.tz-rtl textarea,
 html.tz-rtl table,
 html.tz-rtl h1, html.tz-rtl h2, html.tz-rtl h3,
 html.tz-rtl h4, html.tz-rtl h5, html.tz-rtl h6 {
-	font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+	font-family: Tahoma, Arial, sans-serif;
 }
 
 /* ---- Landing / content pages (index.php, rules, FAQ): whole page is RTL ---- */

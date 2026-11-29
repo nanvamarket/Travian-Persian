@@ -1094,3 +1094,7 @@ html.tz-game #side_info div.news td + td font b { background: none; padding: 0; 
 	html.tz-game #side_navi { padding-bottom: 8px !important; }
 	html.tz-game div#mtop { gap: 6px !important; padding: 2px 8px !important; }
 }
+@media (max-width: 979px) {
+	/* Quick links column at the far left of the top strip. */
+	html.tz-game div#mtop #kianQuick { order: 99; }
+}
