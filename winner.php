@@ -202,7 +202,7 @@ if ($winner) {
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
 	<head>
-		<title><?php echo SERVER_NAME ?> - Game Over</title>
+		<title><?php echo SERVER_NAME . ' - ' . tz_title('Game Over'); ?></title>
 		<link rel="shortcut icon" href="favicon.ico"/>
 		<meta http-equiv="cache-control" content="max-age=0" />
 		<meta http-equiv="pragma" content="no-cache" />
@@ -262,11 +262,11 @@ if ($winner) {
 					<center><h3 style="color:#2ecc71;">🛡️ Top Defenders</h3></center>
 					"<a href="spieler.php?uid=<?php echo $defender[0]['userid']; ?>" title="Total Villages: <?php echo $defender[0]['totalvillages']; echo "\n"; ?>Defence Points: <?php echo $defender[0]['dpall'];?>"><?php echo $defender[0]['username']; ?></a>" was greeted by the gathered, while following the procession to the top. A brilliant strategist and champion of the people, he is known throughout the world as the greatest defender ever to protect a city. Next to honor, "<a href="spieler.php?uid=<?php echo $defender[1]['userid']; ?>" title="Total Villages: <?php echo $defender[1]['totalvillages']; echo "\n"; ?>Defence Points: <?php echo $defender[1]['dpall'];?>"><?php echo $defender[1]['username']; ?></a> and "<a href="spieler.php?uid=<?php echo $defender[2]['userid']; ?>" title="Total Villages: <?php echo $defender[2]['totalvillages']; echo "\n"; ?>Defence Points: <?php echo $defender[2]['dpall'];?>"><?php echo $defender[2]['username']; ?></a>" the commanders of the second and third armies of brave defenders look proudly at the grateful crowd.
 					<p>Warriors, leaders, heroes, stood together, looking over the world they explored and conquered. Although the feast will end and people will go back to their daily lives again, this day will remain in their memory forever.</p>
-					<p>We, the TravianZ Team, thank you and we look forward to a new adventure in a new TravianZ world.</p>
+					<p>ما، تیم کیان، از همراهی شما سپاسگزاریم و چشم‌به‌راه ماجرایی تازه در جهانی نو از کیان هستیم.</p>
 					Best Regards,
 					<?php echo SERVER_NAME; ?> Team<br />
 					 <p style="text-align:center;font-size:12px;color:#777;">
-					(By: TravianZ team v11)</p>
+					(کیان :نبرد دودمان‌ها v1)</p>
 					</p>
 					<br /><br />
 					<div style="text-align: center"><a href="dorf1.php">&raquo; Continue</a></div>

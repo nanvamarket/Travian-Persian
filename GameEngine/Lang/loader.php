@@ -152,3 +152,27 @@ if (!function_exists('tz_date')) {
     }
 }
 
+
+/*
+ * Page <title> suffixes. Persian players get a Persian title; other
+ * languages keep the original English text.
+ */
+if (!function_exists('tz_title')) {
+    function tz_title($en)
+    {
+        static $fa = [
+            'Village overview' => 'نمای دهکده', 'Village Centre' => 'مرکز دهکده',
+            'World Map' => 'نقشهٔ جهان', 'Messages' => 'پیام‌ها', 'Login' => 'ورود',
+            'Registration' => 'ثبت‌نام', 'Logged Out' => 'خروج', 'Manual' => 'راهنما',
+            'Forgotten Password' => 'فراموشی رمز', 'Game Over' => 'پایان بازی',
+            'Account transactions' => 'تراکنش‌های حساب', 'Crop Finder' => 'گندم‌یاب',
+            'Send Troops' => 'ارسال نیرو', 'PLUS packages' => 'بسته‌های کیان پلاس', 'PLUS Packages' => 'بسته‌های کیان پلاس',
+            'Impressum' => 'درباره ما', 'Build Croppers' => 'ساخت گندم‌زار',
+            'Account Activation' => 'فعال‌سازی حساب', 'Game Rules' => 'قوانین بازی',
+            'Player Banned' => 'بازیکن مسدود شد', 'Combat Simulator' => 'شبیه‌ساز نبرد',
+            'Support Request' => 'درخواست پشتیبانی', 'Game Version' => 'نسخهٔ بازی',
+            'Cross-Village Totals' => 'جمع دهکده‌ها',
+        ];
+        return (tz_uses_jalali() && isset($fa[$en])) ? $fa[$en] : $en;
+    }
+}

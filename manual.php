@@ -28,7 +28,7 @@ tz_load_language(LANG);
 
 <html>
 	<head>
-	<title><?php echo SERVER_NAME; ?> - Manual</title>
+	<title><?php echo SERVER_NAME . ' - ' . tz_title('Manual'); ?></title>
 		<link rel="shortcut icon" href="favicon.ico"/>
 	<meta name="content-language" content="en" />
 	<meta http-equiv="cache-control" content="max-age=0" />
