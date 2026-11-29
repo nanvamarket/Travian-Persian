@@ -245,7 +245,7 @@ class MyGenerator
 		} elseif ($dt->format('Ymd') == $yesterday->format('Ymd')) {
 			$day = "yesterday";
 		} else {
-			$day = $dt->format($dateFmt);
+			$day = function_exists('tz_format_date') ? tz_format_date($dt, $dateFmt) : $dt->format($dateFmt);
 		}
 
 		return [$day, $new];

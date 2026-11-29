@@ -111,9 +111,9 @@ function ps_line_chart(array $points, $title, $color = '#7db72f', $invert = fals
 
     // datele de la capete
     $out .= '<text x="' . $padL . '" y="' . ($h - 8) . '" font-family="Arial" font-size="9" fill="#888">'
-          . date('d.m', $minT) . '</text>';
+          . tz_date('d.m', $minT) . '</text>';
     $out .= '<text x="' . ($w - $padR) . '" y="' . ($h - 8) . '" font-family="Arial" font-size="9"'
-          . ' fill="#888" text-anchor="end">' . date('d.m', $maxT) . '</text>';
+          . ' fill="#888" text-anchor="end">' . tz_date('d.m', $maxT) . '</text>';
 
     // valoarea curenta, in dreapta sus
     $out .= '<text x="' . ($w - $padR) . '" y="14" font-family="Arial" font-size="11"'
@@ -350,7 +350,7 @@ $psFields = array(
 <table class="ps-sum">
     <tr>
         <th><?php echo defined('PLUSSTATS_METRIC') ? PLUSSTATS_METRIC : 'Metric'; ?></th>
-        <th style="width:100px;text-align:right;"><?php echo date('d.m.Y', (int) $psFirst['recorded_at']); ?></th>
+        <th style="width:100px;text-align:right;"><?php echo tz_date('d.m.Y', (int) $psFirst['recorded_at']); ?></th>
         <th style="width:100px;text-align:right;"><?php echo defined('PLUSSTATS_NOW') ? PLUSSTATS_NOW : 'Now'; ?></th>
         <th style="width:90px;text-align:right;"><?php echo defined('PLUSSTATS_CHANGE') ? PLUSSTATS_CHANGE : 'Change'; ?></th>
     </tr>

@@ -129,7 +129,7 @@ if ($result && mysqli_num_rows($result) > 0) {
             <?php if (!empty($row['attack_time'])) { ?>
                 <td>
                     <img src="./<?php echo GP_LOCATE; ?>img/a/att1.gif"
-						title="<?php echo date('d.m.Y, H:i:s', $row['attack_time']); ?>" />
+						title="<?php echo tz_date('d.m.Y, H:i:s', $row['attack_time']); ?>" />
                 </td>
             <?php } else { ?>
                 <td>&nbsp;</td>

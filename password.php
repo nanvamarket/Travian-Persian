@@ -45,7 +45,7 @@ if (!isset($_REQUEST['npw'])) {
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
 <head>
-    <title><?php echo SERVER_NAME; ?> - Forgotten Password</title>
+    <title><?php echo SERVER_NAME . ' - ' . tz_title('Forgotten Password'); ?></title>
     <link rel="shortcut icon" href="favicon.ico"/>
     <meta name="content-language" content="en" />
     <meta http-equiv="cache-control" content="max-age=0" />

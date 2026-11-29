@@ -88,7 +88,7 @@ $process = $units->procUnits($_POST);
 
 <html>
 <head>
-<title><?php echo SERVER_NAME.' - Send Troops'?></title>
+<title><?php echo SERVER_NAME . ' - ' . tz_title('Send Troops'); ?></title>
 <link rel="shortcut icon" href="favicon.ico" />
 <meta http-equiv="cache-control" content="max-age=0" />
 <meta http-equiv="pragma" content="no-cache" />

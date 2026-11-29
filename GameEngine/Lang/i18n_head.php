@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared <head> additions for every page: mobile viewport, responsive CSS
- * and, for right-to-left languages (Persian), the Vazirmatn font and RTL CSS.
+ * and, for right-to-left languages (Persian), the RTL CSS.
  *
  * Usage inside <head>:  <?php tz_i18n_head(); ?>
  * Pages one folder deep (Admin/, notification/) pass the prefix: tz_i18n_head('../');
@@ -25,13 +25,12 @@ if (!function_exists('tz_i18n_head')) {
     {
         $base = htmlspecialchars((string) $base, ENT_QUOTES);
         $lang = defined('LANG') ? preg_replace('/[^a-z_]/', '', LANG) : 'en';
-        $ver  = '1';
+        $ver  = '15';
 
         echo "\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n";
         echo "\t<link rel=\"stylesheet\" type=\"text/css\" href=\"{$base}css/tz-responsive.css?v={$ver}\" />\n";
 
         if (tz_is_rtl($lang)) {
-            echo "\t<link rel=\"preload\" href=\"{$base}css/fonts/vazirmatn/Vazirmatn-Regular.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\" />\n";
             echo "\t<link rel=\"stylesheet\" type=\"text/css\" href=\"{$base}css/tz-rtl.css?v={$ver}\" />\n";
         }
 

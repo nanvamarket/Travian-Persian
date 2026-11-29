@@ -283,12 +283,12 @@ if ($hour > 1759 || $hour < 500) {
         <a href="plus.php" id="plus">
 
             <span class="plus_text">
-
+<?php if (defined('TZ_PLUS_BTN')) { echo TZ_PLUS_BTN; } else { ?>
                 <span class="plus_g">P</span>
                 <span class="plus_o">l</span>
                 <span class="plus_g">u</span>
                 <span class="plus_o">s</span>
-
+<?php } ?>
             </span>
 
             <img src="img/x.gif"
@@ -485,3 +485,113 @@ if ($hour > 1759 || $hour < 500) {
     </div>
 
 </div>
+<?php
+/**
+ * Kian mobile tab bar: the five main buttons as an app-style bar at the
+ * bottom of the screen. Shown on phones and tablets only (css/tz-responsive.css).
+ */
+$tzTabPage  = basename(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '');
+$tzTabRepNew = in_array($class, array('i1', 'i2'), true);
+$tzTabMsgNew = in_array($class, array('i1', 'i3'), true);
+$tzTabs = array(
+    array($dorf1Link, 'dorf1.php', defined('TZ_TAB_FIELDS') ? TZ_TAB_FIELDS : 'Fields', 'n1', false),
+    array($dorf2Link, 'dorf2.php', defined('TZ_TAB_VILLAGE') ? TZ_TAB_VILLAGE : 'Village', 'n2', false),
+    array('karte.php', 'karte.php', MAP, 'n3', false),
+    array('statistiken.php', 'statistiken.php', STATISTICS, 'n4', false),
+    array($reportsLink, 'berichte.php', REPORTS, 'rep', $tzTabRepNew),
+    array('nachrichten.php', 'nachrichten.php', MESSAGES, 'msg', $tzTabMsgNew),
+);
+?>
+<nav id="kianTabbar" aria-label="<?php echo defined('TZ_TAB_NAV') ? TZ_TAB_NAV : 'Main'; ?>">
+<?php foreach ($tzTabs as $tzTab) { ?>
+    <a href="<?php echo $tzTab[0]; ?>" class="kianTab<?php echo ($tzTabPage === $tzTab[1]) ? ' active' : ''; ?>">
+        <span class="kianTabIco kianTab_<?php echo $tzTab[3]; ?>"><?php if ($tzTab[4]) { ?><i class="kianTabDot"></i><?php } ?></span>
+        <span class="kianTabTxt"><?php echo $tzTab[2]; ?></span>
+    </a>
+<?php } ?>
+</nav>
+<script type="text/javascript">
+/* Phones: keep the tab bar pinned to the visible bottom of the screen.
+   It is moved to <body> so no parent box can carry it down the page, and
+   it is placed from the visual viewport, so browser toolbars and zoom
+   never push it out of view. */
+(function () {
+    var bar = document.getElementById('kianTabbar');
+    if (!bar) { return; }
+    if (bar.parentNode !== document.body) { document.body.appendChild(bar); }
+    var vv = window.visualViewport;
+    if (!vv) { return; }
+    function place() {
+        if (getComputedStyle(bar).display === 'none') { return; }
+        var top = vv.offsetTop + vv.height - bar.offsetHeight - 12;
+        bar.style.top = Math.round(top) + 'px';
+        bar.style.bottom = 'auto';
+        bar.style.transform = 'none';
+    }
+    vv.addEventListener('resize', place);
+    vv.addEventListener('scroll', place);
+    window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('orientationchange', function () { setTimeout(place, 300); });
+    place();
+    setTimeout(place, 500);
+})();
+</script>
+<script type="text/javascript">
+/* Phones: give the top artwork strip its real height so the whole picture shows. */
+(function () {
+    var h = document.getElementById('dynamic_header');
+    if (!h || !window.getComputedStyle) { return; }
+    var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(h).backgroundImage || '');
+    if (!m) { return; }
+    var img = new Image();
+    img.onload = function () {
+        if (!img.naturalWidth) { return; }
+        document.documentElement.style.setProperty('--kian-art-ratio', (img.naturalHeight / img.naturalWidth).toFixed(4));
+    };
+    img.src = m[1];
+})();
+</script>
+<script type="text/javascript">
+/* Storage bars under each resource: fill = stock / capacity, amber near full, red when full. */
+(function () {
+    function paint() {
+        for (var i = 1; i <= 4; i++) {
+            var td = document.getElementById('l' + i);
+            if (!td) { continue; }
+            var m = /(\d+)\s*\/\s*(\d+)/.exec(td.textContent || '');
+            if (!m || +m[2] <= 0) { continue; }
+            var p = Math.min(100, Math.round(100 * m[1] / m[2]));
+            td.style.setProperty('--kian-p', p + '%');
+            td.classList.toggle('kian-full', p >= 100);
+            td.classList.toggle('kian-near', p >= 85 && p < 100);
+        }
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', paint); } else { paint(); }
+    setInterval(paint, 1000);
+})();
+</script>
+<script type="text/javascript">
+/* Phones: Kian Plus, Support and Logout as a small column beside the Plus button. */
+document.addEventListener('DOMContentLoaded', function () {
+    var nav = document.getElementById('side_navi');
+    var plusBtn = document.querySelector('#mtop a#plus');
+    if (!nav || !plusBtn) { return; }
+    var plus = nav.querySelector('a[href^="plus.php"]');
+    var support = null;
+    if (plus) {
+        var sib = plus.parentNode.querySelectorAll('a');
+        for (var i = 0; i < sib.length; i++) { if (sib[i] !== plus) { support = sib[i]; break; } }
+    }
+    var out = nav.querySelector('a[href="logout.php"]');
+    var col = document.createElement('div');
+    col.id = 'kianQuick';
+    [plus, support, out].forEach(function (a) {
+        if (!a) { return; }
+        var c = a.cloneNode(true);
+        c.removeAttribute('id');
+        col.appendChild(c);
+        a.classList.add('kian-moved');
+    });
+    if (col.children.length) { plusBtn.parentNode.insertBefore(col, plusBtn); }
+});
+</script>

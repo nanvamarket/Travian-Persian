@@ -4445,3 +4445,27 @@ tz_def('GCHAT_ERROR_GENERIC', 'Something went wrong.');
 tz_def('GCHAT_SHARE_REPORT',    'Share to chat');
 tz_def('GCHAT_SHARE_REPORT_OK', 'Shared to chat!');
 tz_def('GCHAT_REPORT_FALLBACK', 'Battle report');
+
+// Newsboxes and village overview (Kian)
+tz_def('TZ_NB_USERS', 'users');
+tz_def('TZ_NB_FAST', 'Fast');
+tz_def('TZ_NB_SLOW', 'Slow');
+tz_def('TZ_NB_DAYS', 'Days');
+tz_def('TZ_NB_HOURS', 'Hours');
+tz_def('TZ_NB_PEACE_NONE', 'None');
+tz_def('TZ_NB_PEACE_NORMAL', 'Normal');
+tz_def('TZ_NB_PEACE_XMAS', 'Christmas');
+tz_def('TZ_NB_PEACE_NEWYEAR', 'New Year');
+tz_def('TZ_NB_PEACE_EASTER', 'Easter');
+tz_def('TZ_NB_UNKNOWN', 'Unknown');
+tz_def('TZ_NB_NATARS_SPAWN', 'Natars Spawn');
+tz_def('TZ_NB_WW_SPAWN', 'WW Spawn');
+tz_def('TZ_NB_PLAN_SPAWN', 'WW Plan Spawn');
+tz_def('TZ_NB_NATARS_DONE', 'Natars Tribe');
+tz_def('TZ_NB_WW_DONE', 'WW Village');
+tz_def('TZ_NB_PLAN_DONE', 'Construction Plan');
+tz_def('TZ_NB_RELEASED', 'Released');
+tz_def('TZ_NO_TROOPS', 'none');
+tz_def('TZ_TAB_FIELDS', 'Fields');
+tz_def('TZ_TAB_VILLAGE', 'Village');
+tz_def('TZ_TAB_NAV', 'Main menu');

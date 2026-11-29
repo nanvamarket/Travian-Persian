@@ -112,12 +112,12 @@ $milestoneDefs = [
 				if ($mkey === 'first_alliance') {
 					$meta = htmlspecialchars(
 						($achieved['extra'] ?: '-') . "\n" .
-						TZ_MILESTONE_FOUNDED_BY . ' ' . ($achieved['username'] ?: '-') . ' — ' . date('d.m.y G:i:s', (int)$achieved['achieved_time']),
+						TZ_MILESTONE_FOUNDED_BY . ' ' . ($achieved['username'] ?: '-') . ' — ' . tz_date('d.m.y G:i:s', (int)$achieved['achieved_time']),
 						ENT_QUOTES, 'UTF-8'
 					);
 				} else {
 					$meta = htmlspecialchars(
-						($achieved['username'] ?: '-') . ' — ' . date('d.m.y G:i:s', (int)$achieved['achieved_time']),
+						($achieved['username'] ?: '-') . ' — ' . tz_date('d.m.y G:i:s', (int)$achieved['achieved_time']),
 						ENT_QUOTES, 'UTF-8'
 					);
 				}

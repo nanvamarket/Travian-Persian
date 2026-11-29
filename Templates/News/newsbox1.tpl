@@ -1,4 +1,4 @@
-<h5><img src="img/en/t2/newsbox1.gif" alt="<?php echo EDIT_NEWSBOX1; ?>"></h5>
+<h5 class="tz-nb-title"><?php echo EDIT_NEWSBOX1; ?></h5>
 
 <?php
 /**
@@ -61,84 +61,84 @@ if ($top_query) {
 }
 ?>
 
-<div class="news">
+<div class="news tz-nb1">
 <table width="100%">
 
-<tr>
+<tr class="nb-ic nb-online">
 <td align="left"><b><?php echo TZ_ONLINE_USERS; ?></b></td>
-<td>: <font color="Red"><b><?php echo $online_total; ?> users</b></font></td>
+<td>: <font color="Red"><b><?php echo $online_total; ?> <?php echo TZ_NB_USERS; ?></b></font></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-speed">
 <td><b><?php echo CONF_SERV_SERVSPEED; ?></b></td>
 <td><b>: <font color="Red"><?php echo SPEED; ?>x</font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-troops">
 <td><b><?php echo CONF_SERV_TROOPSPEED; ?></b></td>
 <td><b>: <font color="Red"><?php echo INCREASE_SPEED; ?>x</font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-evasion">
 <td><b><?php echo CONF_SERV_EVASIONSPEED; ?></b></td>
 <td><b>: <font color="Red"><?php echo EVASION_SPEED; ?></font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-map">
 <td><b><?php echo CONF_SERV_MAPSIZE; ?></b></td>
 <td><b>: <font color="Red"><?php echo WORLD_MAX; ?>x<?php echo WORLD_MAX; ?></font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-expand">
 <td><b><?php echo TZ_VILLAGE_EXP; ?></b></td>
 <td><b>: <font color="Red">
 <?php
 // păstrăm exact logica originală
 if (CP == 0) {
-    echo "Fast";
+    echo TZ_NB_FAST;
 } else if (CP == 1) {
-    echo "Slow";
+    echo TZ_NB_SLOW;
 }
 ?>
 </font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-protect">
 <td><b><?php echo TZ_BEGINNERS_PROT; ?></b></td>
 <td><b>: <font color="Red"><?php echo (PROTECTION / 3600); ?> <?php echo TZ_HRS; ?></font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-medal">
 <td><b><?php echo CONF_SERV_MEDALINTERVAL; ?></b></td>
 <td><b>: <font color="Red">
 <?php
 // logică identică, doar structurată mai clar
 if (MEDALINTERVAL >= 86400) {
-    echo (MEDALINTERVAL / 86400) . ' Days';
+    echo (MEDALINTERVAL / 86400) . ' ' . TZ_NB_DAYS;
 } else {
-    echo (MEDALINTERVAL / 3600) . ' Hours';
+    echo (MEDALINTERVAL / 3600) . ' ' . TZ_NB_HOURS;
 }
 ?>
 </font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-start">
 <td><b><?php echo TZ_SERVER_START; ?></b></td>
-<td><b>: <font color="Red"><?php echo START_DATE; ?></font></b></td>
+<td><b>: <font color="Red"><?php $tzStart = DateTime::createFromFormat('d.m.Y', START_DATE); echo ($tzStart && function_exists('tz_format_date')) ? tz_format_date($tzStart, 'd.m.Y') : START_DATE; ?></font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-peace">
 <td><b><?php echo CONF_SERV_PEACESYST; ?></b></td>
 <td><b>: <font color="Red">
 <?php
 // fallback safe pentru index
-$peaceTypes = array("None", "Normal", "Christmas", "New Year", "Easter");
-echo isset($peaceTypes[PEACE]) ? $peaceTypes[PEACE] : "Unknown";
+$peaceTypes = array(TZ_NB_PEACE_NONE, TZ_NB_PEACE_NORMAL, TZ_NB_PEACE_XMAS, TZ_NB_PEACE_NEWYEAR, TZ_NB_PEACE_EASTER);
+echo isset($peaceTypes[PEACE]) ? $peaceTypes[PEACE] : TZ_NB_UNKNOWN;
 ?>
 </font></b></td>
 </tr>
 
-<tr>
+<tr class="nb-ic nb-top">
 <td><b><?php echo TZ_BEST_PLAYER; ?></b></td>
 <td><b>: <font color="Red"><?php echo $top_username; ?></font></b></td>
 </tr>

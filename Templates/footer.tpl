@@ -63,24 +63,9 @@ $serverVersion = 'v.11 Full Refactor';
                 <div class="copyright">
                     &copy; 2010 - <?php echo (int)$currentYear; ?>
                     <?php echo safeHTML($serverName); ?>
-                    All rights reserved
+                    <?php echo defined('TZ_ALL_RIGHTS') ? TZ_ALL_RIGHTS : 'All rights reserved'; ?>
                 </div>
 
-                <!-- Version -->
-                <div class="copyright">
-
-                    <?php echo TZ_SERVER_RUNNING_ON; ?>
-
-                    <a href="version.php"
-                       style="color:#FF5555;text-decoration:none;font-weight:bold;transition:0.3s;"
-                       onmouseover="this.style.color='#FFAA00'"
-                       onmouseout="this.style.color='#FF5555'">
-
-                        <?php echo safeHTML($serverVersion); ?>
-
-                    </a>
-
-                </div>
 
             </div>
 

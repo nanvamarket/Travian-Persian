@@ -101,7 +101,7 @@ if($alliance > 0){
 
 <tr>
 <th><?php echo TIME_CONQUER; ?></th>
-<td><?php echo (!empty($artifact['owner']) && $artifact['owner'] != 3 && !empty($artifact['conquered'])) ? date("d.m.Y H:i:s", $artifact['conquered']) : "-";?></td>
+<td><?php echo (!empty($artifact['owner']) && $artifact['owner'] != 3 && !empty($artifact['conquered'])) ? tz_date("d.m.Y H:i:s", $artifact['conquered']) : "-";?></td>
 </tr>
 
 <tr>
@@ -135,7 +135,7 @@ if(!empty($owners)){
     foreach($owners as $owner){
         $chronoUsername = $database->getUserField($owner['uid'] ?? 0, "username", 0) ?? "[?]";
         $chronoVillage = (!empty($owner['vref']) && $database->checkVilExist($owner['vref'])) ? ($database->getVillageField($owner['vref'], "name") ?? '[?]') : '[?]';
-        $chronoTime = !empty($owner['conqueredtime']) ? date("d.m.Y H:i:s", $owner['conqueredtime']) : '-';
+        $chronoTime = !empty($owner['conqueredtime']) ? tz_date("d.m.Y H:i:s", $owner['conqueredtime']) : '-';
 ?>
 <tr>
 <td>

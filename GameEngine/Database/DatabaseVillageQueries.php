@@ -340,7 +340,8 @@ trait DatabaseVillageQueries {
     $total = count($this->getVillagesID($uid));
     if (empty($villageName)) {
         // fără backslash, fără htmlentities – doar text curat
-        $villageName = $username . "'s village" . ($total >= 1 ? " " . ($total + 1) : "");
+        $villageName = (defined('TZ_DEFAULT_VILLAGE_NAME') ? sprintf(TZ_DEFAULT_VILLAGE_NAME, $username) : $username . "'s village")
+            . ($total >= 1 ? " " . ($total + 1) : "");
     }
 
     $time = time();

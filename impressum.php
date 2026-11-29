@@ -24,7 +24,7 @@ AccessLogger::logRequest();
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
-    <title><?php echo SERVER_NAME; ?> - Impressum</title>
+    <title><?php echo SERVER_NAME . ' - ' . tz_title('Impressum'); ?></title>
 
     <link rel="stylesheet" type="text/css" href="img/tutorial/main.css"/>
     <link rel="stylesheet" type="text/css" href="img/tutorial/flaggs.css"/>

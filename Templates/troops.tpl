@@ -128,7 +128,7 @@ if (!empty($troops['hero'])) {
  * ---------------------------------------------------------
  */
 if (!$troopsPresent) {
-    echo '<tr><td>none</td></tr>';
+    echo '<tr><td class="tz-none">' . TZ_NO_TROOPS . '</td></tr>';
 }
 ?>
 
